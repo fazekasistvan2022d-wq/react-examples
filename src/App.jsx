@@ -1,37 +1,37 @@
-import { useRef, useState } from "react";
+import { BrowserRouter, NavLink, Route, Router, Routes, useParams } from "react-router";
+import UseMemoExample from "./components/UseMemoExample";
 
-import "./App.css";
-
+import "./App.css"
+import { Container, Navbar, NavDropdown, Nav } from "react-bootstrap";
 function App() {
-    const [selected, setSelected] = useState(0);
-    const counter = useRef(0);
-    const [other, setOther] = useState(0);
-
-    const costlyFunction = () => {
-        for (let i = 0; i < 2_000_000_000; i++) {
-            // Simulate a costly operation
-        }
-        counter.current += 1;
-
-        return selected * 2;
-    };
+    function Home(){
+        return <main>HOME</main>
+    }
 
     return (
         <>
-            <p>
-                Selected: {selected}
-                <br />
-                Result: {costlyFunction()}
-                <br />
-                Other: {other}
-                <br />
-                Counter: {counter.current}
-            </p>
+        <BrowserRouter>
+            <Navbar expand="lg" className="bg-body-tertiary">
+                <Container>
+                    <Navbar.Brand href="/">ReactExamples</Navbar.Brand>
 
-            <button onClick={() => setSelected(1)}>1</button>
-            <button onClick={() => setSelected(2)}>2</button>
-            <button onClick={() => setSelected(3)}>3</button>
-            <button onClick={() => setOther(other + 1)}>Update other state</button>
+                        <Nav className="me-auto">
+            <NavDropdown title="React Hooks" id="basic-nav-dropdown">
+              <NavDropdown.Item href="/useMemo ">UseMemo</NavDropdown.Item>
+              <NavDropdown.Item href="/customer/john">John</NavDropdown.Item>
+
+            </NavDropdown>
+          </Nav>
+      </Container>
+    </Navbar>
+            
+
+            <Routes>
+            <Route path="/" element={<Home/>}></Route>
+            <Route path="/customer/:name" element={<UseMemoExample/>}></Route>
+            <Route path="/useMemo" element={<UseMemoExample/>}></Route>
+        </Routes>
+        </BrowserRouter>
         </>
     );
 }
